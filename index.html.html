@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine 💖</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Poppins", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      /* Cute pastel background */
+      background: radial-gradient(circle at top left, #fff1f7, transparent 55%),
+                  radial-gradient(circle at bottom right, #ffe6f0, transparent 60%),
+                  linear-gradient(135deg, #ffd1dc, #ffe9d6);
+    }
+
+    /* Cute bokeh bubbles */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(3px);
+      animation: bubbleFloat 10s linear infinite;
+    }
+
+    @keyframes bubbleFloat {
+      0% {
+        transform: translateY(30px) scale(1);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      100% {
+        transform: translateY(-120vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      animation: twinkle 2.5s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.7); opacity: 0.4; }
+      50% { transform: scale(1.5); opacity: 1; }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 0, 85, 0.55);
+      transform: rotate(45deg);
+      animation: floatUp 7s linear infinite;
+      border-radius: 3px;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 0, 85, 0.55);
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -9px; left: 0; }
+    .heart::after { left: -9px; top: 0; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translateY(-110vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main box */
+    .box {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 55px 45px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.22);
+      max-width: 460px;
+      width: 92%;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #ff2d6f;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 18px 0 30px;
+      font-size: 1.05rem;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .btns {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-weight: 700;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff2d6f, #ff6aa2);
+      color: white;
+      box-shadow: 0 10px 25px rgba(255, 45, 111, 0.35);
+    }
+
+    #yesBtn:hover { transform: translateY(-2px) scale(1.04); }
+
+    #noBtn {
+      background: #f3f3f3;
+      color: #333;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    #noBtn:hover { transform: translateY(-2px); }
+
+    /* Popup */
+    .popup {
+      display: none;
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff0f6;
+      border: 2px solid rgba(255, 45, 111, 0.22);
+      animation: pop 0.35s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: #ff2d6f;
+    }
+
+    .popup p {
+      margin: 10px 0 0;
+      color: #444;
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 0.9rem;
+      color: #666;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Will you be my Valentine, Ishanie? 💖</h1>
+    <p>
+      I promise to make you smile, annoy you a little 😌,<br />
+      and always be there for you.
+      <br /><br />
+      So… what do you say? 🌸
+    </p>
+
+    <div class="btns">
+      <button id="yesBtn">Yes 💘</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="popup" id="popup">
+      <h2>Yayyyy Ishanie! 🥹💖</h2>
+      <p>
+        You just made my heart happy 💕<br />
+        Now tell me… when are we going on a cute date? 🍫🌹
+      </p>
+    </div>
+
+    <div class="footer">
+      Made with 🩷 just for you
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 5 + "s";
+      heart.style.opacity = Math.random();
+      heart.style.transform =
+        "rotate(45deg) scale(" + (0.6 + Math.random()) + ")";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    setInterval(createHeart, 260);
+
+    // Cute bubbles
+    function createBubble() {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+
+      const size = 20 + Math.random() * 80;
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      bubble.style.left = Math.random() * 100 + "vw";
+      bubble.style.animationDuration = 7 + Math.random() * 8 + "s";
+      bubble.style.opacity = 0.2 + Math.random() * 0.35;
+
+      document.body.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 16000);
+    }
+    setInterval(createBubble, 500);
+
+    // Sparkles
+    function createSparkle() {
+      const sparkle = document.createElement("div");
+      sparkle.classList.add("sparkle");
+
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.top = Math.random() * 100 + "vh";
+      sparkle.style.animationDuration = 1.8 + Math.random() * 2.5 + "s";
+      sparkle.style.opacity = 0.4 + Math.random() * 0.6;
+
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 4500);
+    }
+    setInterval(createSparkle, 250);
+
+    // Button logic
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const popup = document.getElementById("popup");
+
+    yesBtn.addEventListener("click", () => {
+      popup.style.display = "block";
+      yesBtn.innerText = "Yesss 💖";
+      noBtn.style.display = "none";
+    });
+
+    // No button escapes 😄
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 260 - 130;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    noBtn.addEventListener("click", () => {
+      noBtn.innerText = "Nice try 😏";
+    });
+  </script>
+
+</body>
+</html>
